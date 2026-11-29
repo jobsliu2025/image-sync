@@ -5,16 +5,13 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - name: Login to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DH_USER }}
-          password: ${{ secrets.DH_TOKEN }}
-      - name: Pull and save image
+      - name: Pull image
         run: |
-          docker pull drachtio/freeswitch-mrf:latest
-          docker save drachtio/freeswitch-mrf:latest | gzip > fs-mrf.tar.gz
+          docker pull docker.m.daocloud.io/drachtio/drachtio-freeswitch-mrf:v1.10.1-full
+          docker tag docker.m.daocloud.io/drachtio/drachtio-freeswitch-mrf:v1.10.1-full drachtio/drachtio-freeswitch-mrf:v1.10.1-full
+          docker save drachtio/drachtio-freeswitch-mrf:v1.10.1-full | gzip > fs-mrf.tar.gz
           ls -lh fs-mrf.tar.gz
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:

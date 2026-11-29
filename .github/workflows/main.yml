@@ -7,7 +7,7 @@ jobs:
     steps:
       - name: Pull and save image
         run: |
-          docker pull drachtio/freeswitch-mrf:latest
+          docker pull --retry 3 drachtio/freeswitch-mrf:latest
           docker save drachtio/freeswitch-mrf:latest | gzip > fs-mrf.tar.gz
           ls -lh fs-mrf.tar.gz
       - name: Upload artifact

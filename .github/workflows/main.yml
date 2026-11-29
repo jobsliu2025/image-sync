@@ -10,11 +10,13 @@ jobs:
         with:
           username: ${{ secrets.DH_USER }}
           password: ${{ secrets.DH_TOKEN }}
+
       - name: Pull and save image
         run: |
           docker pull drachtio/freeswitch-mrf:latest
           docker save drachtio/freeswitch-mrf:latest | gzip > fs-mrf.tar.gz
           ls -lh fs-mrf.tar.gz
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
